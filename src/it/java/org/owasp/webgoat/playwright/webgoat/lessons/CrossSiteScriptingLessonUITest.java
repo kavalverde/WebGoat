@@ -75,6 +75,7 @@ class CrossSiteScriptingLessonUITest extends PlaywrightTest {
   @Test
   @DisplayName("the shopping cart updates the totals and sends the same fields")
   void shoppingCart() {
+    assertThat(lesson.getPage().locator("#lessonContent")).hasCount(1);
     lesson.goToPage(7);
     var totals = lesson.getVisibleLessonPage().locator(".xss-cart-line-total");
     var total = lesson.getVisibleLessonPage().locator("#xss-cart-total");

@@ -4,14 +4,16 @@
  */
 package org.owasp.webgoat.lessons.authbypass;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import org.junit.jupiter.api.Test;
 import org.owasp.webgoat.container.plugins.LessonTest;
 
 class BypassVerificationTest extends LessonTest {
 
   @Test
-  void placeHolder() {
-    assert (true);
+  void applicationContextLoads() {
+    assertNotNull(wac);
   }
 
   // TODO: Finish tests below ... getting null on injected/mocked userSession for some reason (in

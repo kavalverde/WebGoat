@@ -35,6 +35,7 @@ class VulnerableComponentsLessonUITest extends PlaywrightTest {
   @Test
   @DisplayName("only the old jQuery UI runs the script in the close button")
   void compareDialogs() {
+    assertThat(lesson.getPage().locator("#lessonContent")).hasCount(1);
     var messages = new ArrayList<String>();
     lesson
         .getPage()

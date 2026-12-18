@@ -22,7 +22,8 @@ public class WebGoatVersionMacro extends InlineMacroProcessor {
   @Override
   public PhraseNode process(
       StructuralNode contentNode, String target, Map<String, Object> attributes) {
-    var webgoatVersion = EnvironmentExposure.getEnv().getProperty("webgoat.build.version");
+    var env = EnvironmentExposure.getEnv();
+    var webgoatVersion = env == null ? "unknown" : env.getProperty("webgoat.build.version");
 
     // see
     // https://discuss.asciidoctor.org/How-to-create-inline-macro-producing-HTML-In-AsciidoctorJ-td8313.html for why quoted is used
